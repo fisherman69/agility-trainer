@@ -18,19 +18,34 @@ Planned, for every drill:
 4. The phone shows each result as it arrives and can append a CSV row.
 5. The coach stops the drill. Pods return to idle and go dark.
 
-CSV is a plan. A single draft to argue about, not a format anyone has exported:
+## Draft CSV schema
+
+CSV is a plan, not a format anyone has exported. Use one header followed by one row per result, in UTF-8. Quote fields containing commas, quotes or line breaks using ordinary CSV quoting.
 
 | Column | Meaning |
 | --- | --- |
-| `session_id` | An id the phone generates locally. Not an account |
+| `session_id` | An opaque id the phone generates locally once per session; repeat it on every row. Not an account or athlete id |
+| `session_started_at` | Session start, ISO 8601 date and time with a numeric UTC offset (or `Z` for UTC). Repeat it on every row |
 | `drill` | `random_light`, `shuttle`, or `sprint` |
-| `rep` | Rep number inside the session, starting at 1 |
-| `pod_id` | Pod that observed the event |
+| `rep` | Repetition number inside the session, starting at 1 (one stimulus, shuttle set, or sprint run) |
+| `segment` | Leg or split number within a repetition, starting at 1; empty for random-light |
+| `pod_id` | Numeric id of the pod or gate that observed the result; not a hardware address |
 | `event` | `hit`, `timeout`, `split`, or `leg` |
-| `t_ms` | Integer milliseconds. See the drill for what zero means |
-| `note` | Optional coach text. Empty by default |
+| `t_ms` | Non-negative integer milliseconds, using the time origin defined by each drill below |
+| `note` | Optional coach text, empty by default. Do not include names or other identifying details |
 
-Times are integers because the design does not have a tested sub-millisecond source. Extra decimal places would be fake precision.
+The session start is wall-clock metadata for organizing exports, not a source of elapsed times. Record its offset at the start and keep it unchanged throughout the session. Times are integers because the design does not have a tested sub-millisecond source. Extra decimal places would be fake precision.
+
+Illustrative CSV rows with made-up values, not hardware or athlete results:
+
+```csv
+session_id,session_started_at,drill,rep,segment,pod_id,event,t_ms,note
+demo-reaction,2026-01-01T10:00:00+00:00,random_light,1,,2,hit,843,
+demo-shuttle,2026-01-01T10:05:00+00:00,shuttle,1,1,2,leg,1750,
+demo-sprint,2026-01-01T10:10:00+00:00,sprint,1,1,2,split,1180,
+```
+
+The reaction row is a local stimulus-to-hit delta; a timeout row would store the configured timeout, not a hit. The shuttle row is a single destination-pod leg delta, not a whole-set total. The sprint row shows only the intended layout for a future gate-to-gate split. Do not export a measured sprint split until the clock method and bench check described in [ARCHITECTURE.md](ARCHITECTURE.md#clocks) exist. Likewise, do not export a shuttle total until the handoff gap has been defined.
 
 ## Random light reaction
 
