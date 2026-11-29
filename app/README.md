@@ -10,7 +10,7 @@ The planned job is small. A coach starts a drill, watches times arrive, and save
 
 1. **Session.** Pick `random_light`, `shuttle`, or `sprint`. Set rep count and a timeout. No athlete profile.
 2. **Live.** Show the current rep and the last result in milliseconds. Provide a stop control.
-3. **Export.** Write the CSV locally and hand it to the phone's share sheet or a file download. Columns are drafted in the drills doc. They are not frozen.
+3. **Export.** Write the CSV locally and hand it to the phone's share sheet or a file download. Use the shared [draft CSV schema](../docs/DRILLS.md#draft-csv-schema) for columns, units, session ids, timezone offsets, and example rows. The schema is not frozen or implemented.
 
 ## Data plan
 
