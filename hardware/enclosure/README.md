@@ -4,7 +4,7 @@
 
 There is no enclosure. This folder has no STL, STEP, FreeCAD, or drawing files. Nothing has been printed for this project.
 
-When design files are added, the plan is to license them under CERN-OHL-P-2.0 (CERN Open Hardware Licence Version 2 - Permissive), not MIT. Each file should carry its own notice. See the note in the repository [LICENSE](../../LICENSE).
+When design files are added, the plan is to license them under CERN-OHL-P-2.0 (CERN Open Hardware Licence Version 2 - Permissive), not the MIT License used for software and documentation. Each file should carry its own notice. The repository [LICENSE](../../LICENSE) stays MIT.
 
 ## What the shell is supposed to become
 

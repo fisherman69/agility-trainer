@@ -112,4 +112,4 @@ Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). This project is aimed a
 
 Software and documentation are under the [MIT License](LICENSE), copyright 2026 Paul Thompson.
 
-Hardware files, when they exist, are planned to use the CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0). They are not in the repository yet. See the note at the end of [LICENSE](LICENSE).
+Hardware design files, when they exist, are planned to use the CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P-2.0), not MIT. They are not in the repository yet. The plan is recorded in [hardware/enclosure/README.md](hardware/enclosure/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -19,17 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Hardware designs
-
-The MIT License above covers the software and documentation in this
-repository. Copyright (c) 2026 Paul Thompson.
-
-Hardware design files (schematics, PCB layouts, and mechanical enclosures)
-are not in the tree yet. When they are added, the plan is to release those
-files under the CERN Open Hardware Licence Version 2 - Permissive
-(CERN-OHL-P-2.0), not under MIT. Each hardware file will carry its own
-notice. Until then, this repository does not contain hardware designs
-licensed under CERN-OHL-P.
