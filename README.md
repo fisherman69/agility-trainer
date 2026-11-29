@@ -4,7 +4,7 @@ Open-source speed and agility training pods for youth sports, soccer in particul
 
 **Status: Early stage, not yet functional.**
 
-This repository is an idea and an early design, started by Paul Thompson. There is no working prototype, no field trial, no users, and no measured results. Nothing here has been built, flashed, or timed. The pages below are goals and plans.
+This repository is an idea and an early design, started by Paul Thompson. There is no working prototype, no field trial, no users, and no measured results. No pod has been assembled, flashed, or timed. The firmware sketch does compile. The pages below are goals and plans.
 
 ## Vision
 
