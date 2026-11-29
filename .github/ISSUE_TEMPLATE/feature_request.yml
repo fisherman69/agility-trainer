@@ -1,0 +1,41 @@
+name: Feature or design idea
+description: A proposed drill, hardware choice, app behavior, or documentation change.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project is a plan, not a product. Ideas are welcome. Please frame the request as a goal, and say what would have to be built or measured before it could be treated as done.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the project aim to do?
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who is it for?
+      description: For example a youth soccer coach, an athlete, or a contributor bringing up a dev board.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Docs or drill rules
+        - Firmware
+        - Hardware or enclosure
+        - Phone or web app
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How would we know this idea is done?
+      description: A document, a bench check, or a later hardware test. There is no working prototype today.
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project status and roadmap
+    url: https://github.com/fisherman69/agility-trainer/blob/main/docs/ROADMAP.md
+    about: Early stage and not yet functional. Read the plan before opening work.
+  - name: Code of conduct
+    url: https://github.com/fisherman69/agility-trainer/blob/main/CODE_OF_CONDUCT.md
+    about: Expected behavior in issues, pull requests, and other project spaces.

@@ -1,0 +1,65 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*.code-workspace
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# PlatformIO and ESP-IDF
+.pio/
+.pioenvs/
+.piolibdeps/
+firmware/.pio/
+.clangd
+compile_commands.json
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# C and C++ build products
+*.o
+*.a
+*.elf
+*.bin
+*.map
+*.hex
+
+# Future phone or web app
+node_modules/
+dist/
+build/
+.next/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# Python notes or scripts, if someone adds them later
+__pycache__/
+.venv/
+venv/
+*.pyc
+
+# CAD and slicer junk. Intentional STL, STEP, and source files should be committed.
+*.gcode
+*.3mf
+~$*
+*.bak
+
+# Logs
+*.log
+npm-debug.log*

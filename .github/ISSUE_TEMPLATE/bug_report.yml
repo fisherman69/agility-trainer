@@ -1,0 +1,31 @@
+name: Bug report
+description: A problem in the docs, the firmware skeleton, or the repository itself.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project is early stage and not yet functional. There is no device, app, or measured result to debug. Use this form for a concrete problem in the repository.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where is it?
+      description: File path, heading, or pull request.
+      placeholder: docs/ARCHITECTURE.md, section "Clock plan"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Logs, screenshots of the rendered page, or the commit you were reading.
+    validations:
+      required: false

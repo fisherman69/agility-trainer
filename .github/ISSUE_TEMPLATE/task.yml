@@ -1,0 +1,32 @@
+name: Roadmap task
+description: A bounded piece of planned work, suitable for a first contribution or a design note.
+title: "[task] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for a task that moves the design forward. See docs/ROADMAP.md for the current plan. Do not file a task that assumes a working pod, real users, or measured times.
+  - type: textarea
+    id: task
+    attributes:
+      label: Task
+    validations:
+      required: true
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Suggested label
+      description: Maintainers can apply the real label after reading the task.
+      options:
+        - good first issue
+        - help wanted
+        - either
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+    validations:
+      required: true
