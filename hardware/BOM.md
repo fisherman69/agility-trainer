@@ -17,8 +17,8 @@ The first build on the [roadmap](../docs/ROADMAP.md) should be a development boa
 | 1 | Buzzer | 3.3 V active or passive module | Cue | 0.30–1.50 |
 | 1 | Touch or proximity | PCB pad, TTP223-class touch module, VL53L0X-class time-of-flight, or a reflective IR module | Hit detection. Pick one after a memo | 0–8 |
 | 1 | Gate sensor, optional | 940 nm emitter and detector pair, or the same time-of-flight part aimed across the lane | Sprint mode only | 1–4 if bought as a pair |
-| 1 | Battery, later | Single-cell LiPo around 1000 mAh, or one 18650 in a holder | Portable power. Not for Phase 1 | 3–8 |
-| 1 | Charge and protection, later | A module that actually includes protection, not a bare charge IC alone | Recharge. Not specified yet | 0.50–3 |
+| 1 | Battery, later | Not selected; see [future supply requirements](../docs/BATTERY_REQUIREMENTS.md) | Portable power. Not for Phase 1 | 3–8 |
+| 1 | Charge and protection, later | Compatible protected supply and charger, not selected | Recharge. Not specified yet | 0.50–3 |
 | 1 | Switch and wiring | Slide switch, header wire, fasteners | Assembly | 1–3 |
 | 1 | Enclosure material | PLA or PETG for a first print | Housing. No model yet | 1–4 of filament |
 
@@ -30,7 +30,7 @@ A set of four reaction pods would multiply the pod rows. The hub can be one of t
 
 Do not build a lithium pack from this page. There is no schematic, no protection requirement that has been reviewed, and no enclosure to contain a damaged cell. Youth sessions and soccer kicks make that worse, not better. Phase 1 is the USB port on a dev board.
 
-When a battery note exists, this table should link to it and drop the vague "TP4056-class" shorthand unless the note names a protected solution on purpose. Many cheap charge modules omit protection. That is a reason to wait, not a recipe to copy.
+The [battery requirements note](../docs/BATTERY_REQUIREMENTS.md) lists the checks a future supply must meet before parts are chosen. It is not a pack or charger design.
 
 ## Enclosure
 
@@ -40,5 +40,5 @@ Print goals and the license plan are in [enclosure/README.md](enclosure/README.m
 
 - A sensor memo (roadmap task 5) before buying more than one candidate.
 - A packet and a successful two-board hello before buying four of anything.
-- A battery requirements note (roadmap task 6) before buying cells.
+- A safety review of the future battery, charger and enclosure before choosing battery parts.
 - CAD under CERN-OHL-P before treating the enclosure row as a part.
