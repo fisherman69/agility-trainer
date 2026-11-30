@@ -15,7 +15,7 @@ The first build on the [roadmap](../docs/ROADMAP.md) should be a development boa
 | 1 | ESP32 module or dev board | ESP32-WROOM-32 module, or a common dev board for Phase 1. ESP32-C3 and S3 are still open | MCU and radio | Module 3–7. Dev board 8–15 |
 | 1 | RGB light | 8-pixel WS2812B-style stick, or three discrete LEDs plus resistors | Stimulus | 1–4 |
 | 1 | Buzzer | 3.3 V active or passive module | Cue | 0.30–1.50 |
-| 1 | Touch or proximity | PCB pad, TTP223-class touch module, VL53L0X-class time-of-flight, or a reflective IR module | Hit detection. Pick one after a memo | 0–8 |
+| 1 | Touch or proximity | PCB pad, TTP223-class touch module, VL53L0X-class time-of-flight, or a reflective IR module | Hit detection. See the [Phase 1 sensor memo](../docs/SENSORS.md) | 0–8 |
 | 1 | Gate sensor, optional | 940 nm emitter and detector pair, or the same time-of-flight part aimed across the lane | Sprint mode only | 1–4 if bought as a pair |
 | 1 | Battery, later | Single-cell LiPo around 1000 mAh, or one 18650 in a holder | Portable power. Not for Phase 1 | 3–8 |
 | 1 | Charge and protection, later | A module that actually includes protection, not a bare charge IC alone | Recharge. Not specified yet | 0.50–3 |
@@ -38,7 +38,7 @@ Print goals and the license plan are in [enclosure/README.md](enclosure/README.m
 
 ## What this list is waiting on
 
-- A sensor memo (roadmap task 5) before buying more than one candidate.
+- A bench check of the first sensor candidate before buying more than one.
 - A packet and a successful two-board hello before buying four of anything.
 - A battery requirements note (roadmap task 6) before buying cells.
 - CAD under CERN-OHL-P before treating the enclosure row as a part.
