@@ -15,7 +15,7 @@
 #include <WiFi.h>
 #include <esp_now.h>
 
-constexpr uint8_t kProtocolVersion = 0;
+#include "protocol_v0.h"
 
 // Placeholder GPIO for an ESP32-WROOM dev board. Not a reviewed schematic.
 // Input-only GPIO 34 has no internal pull-up; a real gate input must set
@@ -41,28 +41,7 @@ enum class DrillState : uint8_t {
   Fault,
 };
 
-enum class MessageType : uint8_t {
-  Hello = 1,
-  Arm = 2,
-  Disarm = 3,
-  Stimulus = 4,
-  Hit = 5,
-  Gate = 6,
-  Timeout = 7,
-  DrillDone = 8,
-};
-
-// Draft v0 header. Little-endian. 16 bytes. Not on the air.
-struct Packet {
-  uint8_t version;
-  MessageType type;
-  uint8_t podId;
-  uint8_t seq;
-  uint32_t timeMs;
-  uint8_t payload[8];
-} __attribute__((packed));
-
-static_assert(sizeof(Packet) == 16, "draft packet layout changed");
+static_assert(sizeof(AgilityPacketV0) == 16, "draft packet layout changed");
 
 struct Sense {
   bool touch;
@@ -153,17 +132,17 @@ static bool espNowStart() {
 
 // TODO: esp_now_send to the hub once a peer exists. Returns false so callers
 // cannot mistake a desk-check for a delivered packet.
-static bool espNowSend(const Packet& packet) {
+static bool espNowSend(const AgilityPacketV0& packet) {
   Serial.printf("ESP-NOW stub: dropped type %u seq %u time %lu\n",
                 static_cast<unsigned>(packet.type), packet.seq,
                 static_cast<unsigned long>(packet.timeMs));
   return false;
 }
 
-static Packet makePacket(MessageType type, uint32_t timeMs) {
-  Packet packet{};
-  packet.version = kProtocolVersion;
-  packet.type = type;
+static AgilityPacketV0 makePacket(AgilityMessageType type, uint32_t timeMs) {
+  AgilityPacketV0 packet{};
+  packet.version = AGILITY_PROTOCOL_VERSION;
+  packet.type = static_cast<uint8_t>(type);
   packet.podId = g.id;
   packet.seq = ++g.seq;
   packet.timeMs = timeMs;
@@ -198,7 +177,7 @@ static void applyCommand(char command) {
         Serial.printf(
             "desk-check hit delta %lu ms (not an athlete time)\n",
             static_cast<unsigned long>(delta));
-        espNowSend(makePacket(MessageType::Hit, delta));
+        espNowSend(makePacket(AGILITY_MSG_HIT, delta));
         enter(DrillState::Complete);
       }
       break;
@@ -211,7 +190,7 @@ static void applyCommand(char command) {
       if (g.state == DrillState::GateTiming) {
         // TODO: a real split needs a clock plan. See docs/ARCHITECTURE.md.
         Serial.println("desk-check gate event (no split computed)");
-        espNowSend(makePacket(MessageType::Gate, millis()));
+        espNowSend(makePacket(AGILITY_MSG_GATE, millis()));
         enter(DrillState::Complete);
       }
       break;
@@ -252,17 +231,17 @@ static void step(const Sense& sense) {
       setBuzzer(false);
       if (sense.touch && g.timing) {
         const uint32_t delta = now - g.stimulusAtMs;
-        espNowSend(makePacket(MessageType::Hit, delta));
+        espNowSend(makePacket(AGILITY_MSG_HIT, delta));
         enter(DrillState::Complete);
       } else if (g.timing && (now - g.stimulusAtMs) > kStimulusTimeoutMs) {
         Serial.println("desk-check timeout (no sensor is connected)");
-        espNowSend(makePacket(MessageType::Timeout, kStimulusTimeoutMs));
+        espNowSend(makePacket(AGILITY_MSG_TIMEOUT, kStimulusTimeoutMs));
         enter(DrillState::Complete);
       }
       break;
     case DrillState::GateTiming:
       if (sense.gateBroken) {
-        espNowSend(makePacket(MessageType::Gate, now));
+        espNowSend(makePacket(AGILITY_MSG_GATE, now));
         enter(DrillState::Complete);
       }
       break;
