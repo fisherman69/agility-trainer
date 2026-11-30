@@ -18,17 +18,32 @@ The planned job is small. A coach starts a drill, watches times arrive, and save
 - No account, no server, no analytics in the first version.
 - Do not add fields for a child's name, photo, or birth date. The project is aimed at youth sports, and a roster is out of scope.
 
-## Approach, not chosen
+## Proposed approach
 
-The phone has to speak to the hub over BLE. Two ways to try:
-
-| Approach | Why it might fit | Why it might not |
+| Approach | Good for | Trade-off |
 | --- | --- | --- |
-| Web page with Web Bluetooth | Nothing to install, easy to share with coaches | Browser support is uneven, and background behavior on phones is awkward |
-| Small native app | BLE libraries are more predictable | More to build, and stores are irrelevant for a project at this stage |
+| [Web Bluetooth](https://developer.chrome.com/docs/capabilities/bluetooth) | A small HTTPS page on a supported Android phone. A tap opens the device chooser; the page can receive a result and save a local CSV without installing an app. | Check the target browser first. Keep the page in the foreground and do not treat it as a cross-phone solution. |
+| Small native app | Platform BLE APIs on [iOS](https://developer.apple.com/documentation/corebluetooth) and [Android](https://developer.android.com/develop/connectivity/bluetooth/ble/ble-overview) can use the same hub service. Native file sharing can handle the CSV. | More build, permission, and device testing work. Start with one target platform if browser support rules out the web approach. |
 
-The [roadmap](../docs/ROADMAP.md) asks for a short memo before any code. Until that memo lands, please do not scaffold a framework here "just to get started." An empty app tree would look like progress this project has not made.
+**First experiment, not implemented:** Use a foreground HTTPS page on a
+supported Android phone to verify the Phase 4 link. Tap Connect, select the
+test hub, subscribe to one result, show its time, and save a CSV containing
+one row. Begin with a synthetic result from the hub, not an athlete
+measurement. Reopen the file and check the pod id and integer milliseconds.
+If the intended phone cannot connect from its browser, try the same steps
+with a small native client before choosing a framework.
 
-## What the first experiment needs from firmware
+## What the hub needs to expose over BLE
 
-A hub that can forward one 16-byte result (the draft packet) over BLE after a bench hit. The app can be a script that prints that packet before it is a user interface. That experiment is Phase 4. It has not been started.
+- For the first experiment, advertise a test GATT service and expose one
+  notify characteristic that carries the draft 16-byte result described in
+  the [protocol notes](../docs/ARCHITECTURE.md#draft-protocol-version-0).
+  The phone should wait for a notification before showing a result. A lost
+  connection should be visible, not presented as a valid time.
+- Before a coach can start or stop a real drill, plan a writable control
+  characteristic and hub status that confirms whether the request was
+  accepted. Leave the command encoding and pairing rules for a separate
+  design. For the first experiment, trigger the synthetic result at the hub.
+
+This is a bench plan only. It does not add a web or native runtime, choose
+a framework, or change the draft packet or CSV schema.
