@@ -47,20 +47,30 @@ Times are integers because the design does not have a tested sub-millisecond sou
 1. Hub sends `ARM`.
 2. After a delay the coach configured (draft default: a random wait from 1 s to 4 s, so the athlete cannot count a fixed rhythm), the hub sends `STIMULUS` to one pod.
 3. That pod lights a single color (draft: green means go) and starts a local timer.
-4. The athlete moves and triggers the sensor.
-5. The pod sends `HIT` with `t_ms` equal to the local delta, then goes dark.
-6. If no hit arrives before the timeout (draft default: 3 s), the pod sends `TIMEOUT`, records `t_ms` as the timeout value, and goes dark.
-7. Repeat for the planned number of reps.
+4. Count the first new sensor trigger on the lit pod at or after light-on,
+   but strictly before the timeout. Ignore triggers before light-on, on
+   other pods, or after the rep ends. A second tap never adds a result.
+5. On a hit, the pod goes dark and records `hit` with `t_ms` equal to the
+   elapsed time on that pod. If no eligible trigger arrives before the
+   deadline, the pod goes dark and records `timeout` with `t_ms` equal to
+   the configured timeout. The draft default is 3,000 ms, independent of
+   spacing. A trigger exactly at the deadline is a timeout.
+6. Each stimulus produces one completed result. Repeat until the planned rep
+   count is reached. If the coach stops mid-rep, discard the incomplete rep.
 
-**What a hit is.** Not decided at the sensor level. The rule this drill wants is "the athlete clearly arrived", with one event per stimulus. A second trigger before the next stimulus should be ignored. Whether a foot, a hand, or a stick is the intended target depends on the sensor memo. Until a sensor works on the bench, the rule stays "one accepted trigger after the light".
+**Coach view.** Show the current rep number and the last completed result.
+A hit shows the responding pod and elapsed milliseconds. A timeout shows
+the selected pod and a separate “Timed out” label, not a reaction time.
+Any ready cues follow the [cue settings](#cues-flashes-and-sound).
 
-**False starts.** If a pod sees a trigger while it is armed but not the stimulus pod, the draft plan is to ignore it. A later drill could call that a false start. Not in the first version.
+**Sensor choice stays open.** A trigger here is a sensor event on paper, not a
+rule about which body part must touch a pod. The sensor memo will settle what
+makes a physical trigger.
 
-**Open questions.**
-
-- Should the ready cue be optional for athletes who are sensitive to beeps or flashes?
-- Is 3 s the right timeout for a 5 m run in a youth session, or should timeout scale with spacing?
-- Does the coach's screen show a running rep, or only completed times?
+**Paper check.** If pod 2 lights at 0 ms and gets taps at 900 and 950 ms,
+record one hit at 900 ms. If only another pod is tapped, or pod 2 first
+registers a tap at 3,000 ms, record a timeout at 3,000 ms. These are made-up
+examples, not athlete or hardware results.
 
 ## Shuttle
 
