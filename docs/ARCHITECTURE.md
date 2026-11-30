@@ -106,7 +106,11 @@ stateDiagram-v2
 
 ## Draft protocol, version 0
 
-Not on the air. Not agreed beyond this page. Little-endian. Packed layout the firmware `static_assert`s against, so the comment and the struct can be checked in review.
+This is an untested wire format, not in use over radio. The shared
+[C-compatible header](../firmware/include/protocol_v0.h) defines the draft
+packet and message IDs. The firmware checks the packed size at compile time.
+The wire order is little-endian; the header does not perform byte-order
+conversion.
 
 | Offset | Field | Size | Meaning |
 | --- | --- | --- | --- |
