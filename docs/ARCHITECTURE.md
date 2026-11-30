@@ -75,7 +75,9 @@ The hit time for this drill should be measured on the pod that turned the light 
 
 ## Pod firmware states
 
-The skeleton in [firmware/src/main.cpp](../firmware/src/main.cpp) uses these states. The serial desk-check can move some of them. The radio does not.
+The table lists the eight states in `DrillState` in
+[firmware/src/main.cpp](../firmware/src/main.cpp). The diagram below shows the
+planned drill flow, not the complete set of desk-check transitions.
 
 | State | Planned meaning |
 | --- | --- |
@@ -103,6 +105,19 @@ stateDiagram-v2
   Armed --> Fault: unplanned
   Fault --> Idle: cleared later
 ```
+
+**What the serial desk-check can do today:**
+
+- From `Idle`, `a` enters `Armed`. From `Armed`, `s` enters `Stimulus`
+  and the next step moves to `AwaitHit`. A simulated hit (`h`) or a timeout
+  advances to `Complete`.
+- From `Armed`, `t` enters `GateTiming`; a simulated beam break (`g`)
+  advances to `Complete`. The next step after `Complete` returns to `Idle`
+  for either route.
+- The `x` and `i` commands are manual overrides with no source-state check:
+  `x` enters `Fault`; `i` clears timing, turns off the cues, and enters
+  `Idle`. These keys do not implement the planned fault policy or use radio
+  packets.
 
 ## Draft protocol, version 0
 
